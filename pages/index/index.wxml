@@ -28,7 +28,8 @@
     </view>
     <view class="today-card card fade-in fade-in-delay-2" bindtap="onTodaySongTap">
       <view class="today-art">
-        <text class="today-art-emoji">💿</text>
+        <image wx:if="{{todayRecommend.albumCover}}" class="today-art-img" src="{{todayRecommend.albumCover}}" mode="aspectFill" />
+        <text wx:else class="today-art-emoji">💿</text>
       </view>
       <view class="today-body">
         <text class="today-name serif-title">{{todayRecommend.songTitle}}</text>

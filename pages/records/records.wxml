@@ -5,8 +5,24 @@
     <text class="text-secondary">{{records.length}} 条评分记录</text>
   </view>
 
+  <!-- 搜索栏 -->
+  <view class="search-bar fade-in fade-in-delay-1">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        value="{{searchText}}"
+        placeholder="搜索歌曲或专辑..."
+        placeholder-style="color:#8B7355;font-size:26rpx"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <text wx:if="{{searchText}}" class="search-clear" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
   <!-- 筛选栏：按专辑 -->
-  <scroll-view scroll-x class="filter-bar fade-in fade-in-delay-1">
+  <scroll-view scroll-x class="filter-bar fade-in fade-in-delay-2">
     <view class="filter-option {{filterAlbumId === -1 ? 'active' : ''}}" data-id="-1" bindtap="onFilter">
       全部
     </view>
@@ -22,7 +38,7 @@
   </scroll-view>
 
   <!-- 评分记录列表 -->
-  <view wx:if="{{records.length === 0}}" class="empty-section fade-in fade-in-delay-2">
+  <view wx:if="{{records.length === 0}}" class="empty-section fade-in fade-in-delay-3">
     <text class="empty-icon">📝</text>
     <text class="text-secondary">还没有评分记录</text>
     <text class="text-secondary" style="font-size:22rpx;margin-top:8rpx">去给喜欢的歌曲打分吧</text>

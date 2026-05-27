@@ -8,7 +8,8 @@ Page({
     nickname: '',
     userAvatar: '',
     userNickname: '',
-    isLoggedIn: false
+    isLoggedIn: false,
+    showDonation: false
   },
 
   onLoad: function () {
@@ -64,5 +65,15 @@ Page({
     }
     wx.setStorageSync('user_nickname', nickname);
     wx.showToast({ title: '昵称已保存', icon: 'success' });
-  }
+  },
+
+  onShowDonation: function () {
+    this.setData({ showDonation: true });
+  },
+
+  onHideDonation: function () {
+    this.setData({ showDonation: false });
+  },
+
+  stopPropagation: function () {}
 });

@@ -10,35 +10,13 @@
   text-align: center;
 }
 
-.album-cover-large {
+.album-cover-img-detail {
   width: 320rpx;
   height: 320rpx;
-  background: linear-gradient(145deg, #F8F0E8, #F5EBE0);
   border-radius: 24rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
   margin-bottom: 30rpx;
   box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.1);
-}
-
-.cover-letter {
-  font-size: 160rpx;
-  color: #C4A35A;
-  opacity: 0.4;
-  position: relative;
-  z-index: 1;
-}
-
-.cover-shine {
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 30% 30%, rgba(196, 163, 90, 0.08) 0%, transparent 50%);
+  background: linear-gradient(145deg, #F8F0E8, #F5EBE0);
 }
 
 .album-name {

@@ -330,6 +330,17 @@ function localRecommend(dimensions, allSongs) {
  * @returns {Promise<object>} 推荐结果 { songTitle, albumName, reason, source }
  *   source: 'deepseek' | 'local'
  */
+function findAlbumCover(albumName) {
+  var songsData = require('./songsData.js');
+  var albums = songsData.albums;
+  for (var i = 0; i < albums.length; i++) {
+    if (albums[i].name === albumName) {
+      return albums[i].cover;
+    }
+  }
+  return '';
+}
+
 function getRecommendation(dimensions) {
   return new Promise(function (resolve) {
     // 导入歌曲数据
@@ -344,6 +355,7 @@ function getRecommendation(dimensions) {
       resolve({
         songTitle: localResult.songTitle,
         albumName: localResult.albumName,
+        albumCover: findAlbumCover(localResult.albumName),
         reason: localResult.reason,
         source: 'local'
       });
@@ -356,6 +368,7 @@ function getRecommendation(dimensions) {
         resolve({
           songTitle: apiResult.songTitle,
           albumName: apiResult.albumName,
+          albumCover: findAlbumCover(apiResult.albumName),
           reason: apiResult.reason,
           source: 'deepseek'
         });
@@ -366,6 +379,7 @@ function getRecommendation(dimensions) {
         resolve({
           songTitle: fallbackResult.songTitle,
           albumName: fallbackResult.albumName,
+          albumCover: findAlbumCover(fallbackResult.albumName),
           reason: fallbackResult.reason,
           source: 'local'
         });

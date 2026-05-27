@@ -109,6 +109,15 @@ Page({
   loadTodayRecommend: function () {
     var recommend = wx.getStorageSync('last_recommend');
     if (recommend) {
+      if (!recommend.albumCover && recommend.albumName) {
+        var albums = songsData.albums;
+        for (var i = 0; i < albums.length; i++) {
+          if (albums[i].name === recommend.albumName) {
+            recommend.albumCover = albums[i].cover;
+            break;
+          }
+        }
+      }
       this.setData({ todayRecommend: recommend });
     }
   },

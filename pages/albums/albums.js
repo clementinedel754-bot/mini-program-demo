@@ -1,17 +1,28 @@
 /**
  * 专辑列表页
- * 展示所有录音室专辑卡片
+ * 展示所有录音室专辑卡片，支持搜索和首字母排序
  */
 var songsData = require('../../utils/songsData.js');
 
 Page({
   data: {
-    albums: []
+    albums: [],
+    filteredAlbums: [],
+    searchText: ''
   },
 
   onLoad: function () {
+    // 按专辑名首字母排序（忽略大小写）
+    var sorted = songsData.albums.slice().sort(function (a, b) {
+      var nameA = a.name.toUpperCase();
+      var nameB = b.name.toUpperCase();
+      if (nameA < nameB) return -1;
+      if (nameA > nameB) return 1;
+      return 0;
+    });
     this.setData({
-      albums: songsData.albums
+      albums: sorted,
+      filteredAlbums: sorted
     });
   },
 
@@ -19,6 +30,32 @@ Page({
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 1 });
     }
+  },
+
+  /**
+   * 搜索输入
+   */
+  onSearchInput: function (e) {
+    var keyword = e.detail.value.trim().toLowerCase();
+    this.setData({ searchText: e.detail.value });
+    if (!keyword) {
+      this.setData({ filteredAlbums: this.data.albums });
+      return;
+    }
+    var filtered = this.data.albums.filter(function (album) {
+      return album.name.toLowerCase().indexOf(keyword) !== -1;
+    });
+    this.setData({ filteredAlbums: filtered });
+  },
+
+  /**
+   * 清除搜索
+   */
+  onClearSearch: function () {
+    this.setData({
+      searchText: '',
+      filteredAlbums: this.data.albums
+    });
   },
 
   /**

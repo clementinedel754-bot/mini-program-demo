@@ -79,6 +79,15 @@
     </view>
   </view>
 
+  <!-- 支持作者 -->
+  <view class="card about-card fade-in fade-in-delay-4">
+    <text class="about-card-title serif-title">☕ 支持作者</text>
+    <view class="donation-row flex-between" bindtap="onShowDonation">
+      <text class="text-secondary" style="font-size:26rpx">如果你喜欢这个小程序，欢迎请作者喝杯咖啡</text>
+      <text class="rec-arrow">›</text>
+    </view>
+  </view>
+
   <!-- 底部信息 -->
   <view class="about-footer fade-in fade-in-delay-4">
     <text class="quote serif-title">"Live fast. Die young. Be wild. Have fun."</text>
@@ -87,5 +96,18 @@
       本小程序仅供学习交流使用{"\n"}
       歌曲数据版权归原作者所有
     </text>
+  </view>
+
+  <!-- 赞赏弹窗 -->
+  <view wx:if="{{showDonation}}" class="picker-overlay" bindtap="onHideDonation">
+    <view class="donation-modal" catchtap="stopPropagation">
+      <text class="donation-title serif-title">☕ 支持作者</text>
+      <view class="donation-qr-placeholder">
+        <text class="donation-qr-text">赞赏码</text>
+        <text class="text-secondary" style="font-size:22rpx;margin-top:8rpx">请替换为你的收款码图片</text>
+      </view>
+      <text class="donation-msg">感谢你的支持，每一份心意都是继续更新的动力 💛</text>
+      <button class="btn-outline" style="margin-top:24rpx;width:100%" bindtap="onHideDonation">关闭</button>
+    </view>
   </view>
 </view>

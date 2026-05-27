@@ -19,7 +19,9 @@ Page({
     ratingCount: 0,
 
     // 所有用户评论列表
-    allComments: []
+    allComments: [],
+    showMyCommentsOnly: false,
+    myNickname: ''
   },
 
   onLoad: function (options) {
@@ -82,10 +84,13 @@ Page({
       count = stats.count;
     }
 
+    var myNickname = wx.getStorageSync('user_nickname') || '匿名乐迷';
+
     this.setData({
       allComments: formattedComments,
       avgRating: avg,
-      ratingCount: count
+      ratingCount: count,
+      myNickname: myNickname
     });
   },
 
@@ -232,5 +237,12 @@ Page({
     });
 
     self.loadData();
+  },
+
+  /**
+   * 切换"只看我的评论"筛选
+   */
+  onToggleMyComments: function () {
+    this.setData({ showMyCommentsOnly: !this.data.showMyCommentsOnly });
   }
 });

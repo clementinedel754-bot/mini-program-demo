@@ -1,6 +1,6 @@
 /**
  * 我的记录页
- * 展示用户所有的评分和评论历史，支持按专辑筛选
+ * 展示用户所有的评分和评论历史，支持按专辑筛选和搜索
  */
 var songsData = require('../../utils/songsData.js');
 
@@ -9,7 +9,8 @@ Page({
     albums: [],
     records: [],           // 所有评分记录
     filteredRecords: [],   // 筛选后的记录
-    filterAlbumId: -1      // -1 表示全部
+    filterAlbumId: -1,     // -1 表示全部
+    searchText: ''         // 搜索关键词
   },
 
   onLoad: function () {
@@ -57,31 +58,56 @@ Page({
 
     records.sort(function (a, b) { return b.timestamp - a.timestamp; });
 
-    // 一次 setData：同时设置全量记录和筛选后的结果
-    var filtered = filterId === -1 ? records : records.filter(function (r) {
-      return r.albumId === filterId;
-    });
-
-    this.setData({
-      records: records,
-      filteredRecords: filtered
-    });
+    // 一次 setData：同时设置全量记录
+    this.setData({ records: records });
+    // 再应用筛选（包含搜索）
+    this.applyFilters();
   },
 
   /**
-   * 按专辑筛选 — 基于已缓存的 records 直接过滤，不再触发 loadRecords
+   * 搜索输入
+   */
+  onSearchInput: function (e) {
+    this.setData({ searchText: e.detail.value });
+    this.applyFilters();
+  },
+
+  /**
+   * 清除搜索
+   */
+  onClearSearch: function () {
+    this.setData({ searchText: '' });
+    this.applyFilters();
+  },
+
+  /**
+   * 综合筛选：专辑 + 搜索关键词
+   */
+  applyFilters: function () {
+    var records = this.data.records;
+    var filterId = this.data.filterAlbumId;
+    var keyword = this.data.searchText.trim().toLowerCase();
+
+    var filtered = records;
+    if (filterId !== -1) {
+      filtered = filtered.filter(function (r) { return r.albumId === filterId; });
+    }
+    if (keyword) {
+      filtered = filtered.filter(function (r) {
+        return r.songTitle.toLowerCase().indexOf(keyword) !== -1 ||
+               r.albumName.toLowerCase().indexOf(keyword) !== -1;
+      });
+    }
+    this.setData({ filteredRecords: filtered });
+  },
+
+  /**
+   * 按专辑筛选
    */
   onFilter: function (e) {
     var albumId = parseInt(e.currentTarget.dataset.id);
-    var records = this.data.records;
-    var filtered = albumId === -1 ? records : records.filter(function (r) {
-      return r.albumId === albumId;
-    });
-
-    this.setData({
-      filterAlbumId: albumId,
-      filteredRecords: filtered
-    });
+    this.setData({ filterAlbumId: albumId });
+    this.applyFilters();
   },
 
   /**

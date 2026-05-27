@@ -2,10 +2,7 @@
 <view class="container" wx:if="{{album}}">
   <!-- 专辑头部信息 -->
   <view class="album-header fade-in">
-    <view class="album-cover-large">
-      <text class="cover-letter serif-title">{{album.name[0]}}</text>
-      <view class="cover-shine"></view>
-    </view>
+    <image class="album-cover-img-detail" src="{{album.cover}}" mode="aspectFill" />
     <text class="album-name serif-title">{{album.name}}</text>
     <text class="text-secondary">{{album.releaseYear}} · {{album.songs.length}} 首歌</text>
     <text class="album-description">{{album.description}}</text>

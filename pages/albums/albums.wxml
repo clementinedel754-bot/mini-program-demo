@@ -5,18 +5,34 @@
     <text class="text-secondary">{{albums.length}} 张录音室专辑</text>
   </view>
 
+  <!-- 搜索栏 -->
+  <view class="search-bar fade-in fade-in-delay-1">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        value="{{searchText}}"
+        placeholder="搜索专辑..."
+        placeholder-style="color:#8B7355;font-size:26rpx"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <text wx:if="{{searchText}}" class="search-clear" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
   <view class="albums-grid">
     <view
-      wx:for="{{albums}}"
+      wx:for="{{filteredAlbums}}"
       wx:key="id"
       class="album-card card fade-in"
       style="animation-delay: {{index * 0.08}}s"
       bindtap="onAlbumTap"
       data-id="{{item.id}}"
     >
-      <!-- 专辑封面占位 -->
+      <!-- 专辑封面 -->
       <view class="album-cover">
-        <text class="album-cover-text serif-title">{{item.name[0]}}</text>
+        <image class="album-cover-img" src="{{item.cover}}" mode="aspectFill" />
         <view class="album-year-badge">{{item.releaseYear}}</view>
       </view>
       <view class="album-info">

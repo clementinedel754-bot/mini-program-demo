@@ -2,9 +2,7 @@
 <view class="container" wx:if="{{songInfo}}">
   <!-- 歌曲头部 -->
   <view class="song-header fade-in">
-    <view class="song-cover-circle">
-      <text class="song-cover-emoji">🎵</text>
-    </view>
+    <image class="song-cover-img" src="{{songInfo.album.cover}}" mode="aspectFill" />
     <text class="song-title serif-title">{{songInfo.song.title}}</text>
     <text class="text-secondary">{{songInfo.album.name}} · {{songInfo.song.duration}}</text>
   </view>
@@ -75,13 +73,16 @@
 
   <!-- 所有用户评论 -->
   <view class="all-comments fade-in fade-in-delay-4">
-    <text class="section-label">✦ 全部评论（{{allComments.length}}）</text>
+    <view class="flex-between" style="margin-bottom:20rpx">
+      <text class="section-label">✦ 全部评论（{{allComments.length}}）</text>
+      <text class="filter-my-comments {{showMyCommentsOnly ? 'active' : ''}}" bindtap="onToggleMyComments">只看我的</text>
+    </view>
 
     <view wx:if="{{allComments.length === 0}}" class="empty-tip">
       <text class="text-secondary">还没有评论，来做第一个评论的人吧</text>
     </view>
 
-    <view wx:for="{{allComments}}" wx:key="timestamp" class="comment-item card">
+    <view wx:for="{{allComments}}" wx:key="timestamp" class="comment-item card" wx:if="{{!showMyCommentsOnly || item.nickname === myNickname}}">
       <view class="flex-between">
         <view class="flex-row" style="gap:12rpx">
           <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
