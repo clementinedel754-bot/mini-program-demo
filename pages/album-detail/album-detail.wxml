@@ -1,0 +1,46 @@
+<!-- 专辑详情页 -->
+<view class="container" wx:if="{{album}}">
+  <!-- 专辑头部信息 -->
+  <view class="album-header fade-in">
+    <view class="album-cover-large">
+      <text class="cover-letter serif-title">{{album.name[0]}}</text>
+      <view class="cover-shine"></view>
+    </view>
+    <text class="album-name serif-title">{{album.name}}</text>
+    <text class="text-secondary">{{album.releaseYear}} · {{album.songs.length}} 首歌</text>
+    <text class="album-description">{{album.description}}</text>
+  </view>
+
+  <!-- 歌曲列表 -->
+  <view class="song-list-section">
+    <text class="section-label serif-title">✦ 歌曲列表</text>
+
+    <view
+      wx:for="{{album.songs}}"
+      wx:key="id"
+      class="song-row card fade-in"
+      style="animation-delay: {{index * 0.05}}s"
+      bindtap="onSongTap"
+      data-id="{{item.id}}"
+    >
+      <view class="song-number">{{index + 1}}</view>
+      <view class="song-main flex-1">
+        <text class="song-name serif-title text-ellipsis">{{item.title}}</text>
+        <view class="flex-row" style="gap:16rpx">
+          <text class="text-secondary">{{item.duration}}</text>
+          <!-- 显示用户评分 -->
+          <view wx:if="{{userRatings[item.id] && userRatings[item.id].rating}}" class="mini-rating">
+            <text class="mini-star">★</text>
+            <text>{{userRatings[item.id].rating}}</text>
+          </view>
+        </view>
+      </view>
+      <text class="arrow-icon">›</text>
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view wx:else class="container flex-center" style="height:100vh">
+  <text class="text-secondary">加载中...</text>
+</view>

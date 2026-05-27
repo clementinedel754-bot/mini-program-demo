@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/albums/albums",
+    "pages/album-detail/album-detail",
+    "pages/song-detail/song-detail",
+    "pages/records/records",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FEFAF6",
+    "navigationBarTitleText": "Lana Del Rey",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FEFAF6"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8B7355",
+    "selectedColor": "#C4A35A",
+    "backgroundColor": "#FEFAF6",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/albums/albums",
+        "text": "专辑"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "关于"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

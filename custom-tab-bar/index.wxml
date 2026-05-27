@@ -1,0 +1,15 @@
+<!-- 自定义底部导航栏 -->
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tab-bar-item"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <text class="tab-icon {{selected === index ? 'active' : ''}}">{{item.icon}}</text>
+    <text class="tab-text {{selected === index ? 'active' : ''}}">{{item.text}}</text>
+    <view wx:if="{{selected === index}}" class="tab-indicator"></view>
+  </view>
+</view>

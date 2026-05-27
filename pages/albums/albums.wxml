@@ -1,0 +1,29 @@
+<!-- 专辑列表页 -->
+<view class="container">
+  <view class="page-header fade-in">
+    <text class="page-title serif-title">全部专辑</text>
+    <text class="text-secondary">{{albums.length}} 张录音室专辑</text>
+  </view>
+
+  <view class="albums-grid">
+    <view
+      wx:for="{{albums}}"
+      wx:key="id"
+      class="album-card card fade-in"
+      style="animation-delay: {{index * 0.08}}s"
+      bindtap="onAlbumTap"
+      data-id="{{item.id}}"
+    >
+      <!-- 专辑封面占位 -->
+      <view class="album-cover">
+        <text class="album-cover-text serif-title">{{item.name[0]}}</text>
+        <view class="album-year-badge">{{item.releaseYear}}</view>
+      </view>
+      <view class="album-info">
+        <text class="album-name serif-title text-ellipsis">{{item.name}}</text>
+        <text class="text-secondary">{{item.songs.length}} 首歌</text>
+        <text class="album-desc-preview text-ellipsis">{{item.description}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,373 @@
+/**
+ * 首页样式 — 简洁优雅
+ */
+
+/* ---- Hero ---- */
+.hero {
+  padding: 60rpx 0 20rpx;
+}
+
+.hero-title {
+  font-size: 52rpx;
+  font-weight: 400;
+  color: #4A3728;
+  letter-spacing: 4rpx;
+  display: block;
+  line-height: 1.2;
+}
+
+.hero-sub {
+  font-size: 26rpx;
+  color: #8B7355;
+  margin-top: 12rpx;
+  display: block;
+}
+
+/* ---- 推荐入口 ---- */
+.rec-entry {
+  margin: 30rpx 0 36rpx;
+}
+
+.rec-entry-inner {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 30rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rec-entry-inner:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.rec-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #8B5E3C, #A0714F);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.rec-icon {
+  font-size: 36rpx;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.rec-body {
+  flex: 1;
+}
+
+.rec-label {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4A3728;
+  display: block;
+  margin-bottom: 4rpx;
+  letter-spacing: 1rpx;
+}
+
+.rec-desc {
+  font-size: 24rpx;
+  color: #8B7355;
+}
+
+.rec-arrow {
+  font-size: 40rpx;
+  color: #C4A35A;
+  font-weight: 300;
+}
+
+/* ---- 区块标签行 ---- */
+.section-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  margin-top: 10rpx;
+}
+
+.label-text {
+  font-size: 28rpx;
+  color: #4A3728;
+  letter-spacing: 1rpx;
+}
+
+.label-tag {
+  font-size: 20rpx;
+  color: #FFFFFF;
+  background-color: #8B5E3C;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.label-link {
+  font-size: 24rpx;
+  color: #8B7355;
+}
+
+/* ---- 今日推荐卡片 ---- */
+.today-card {
+  display: flex;
+  gap: 24rpx;
+  padding: 28rpx;
+  border-left: 5rpx solid #8B5E3C;
+  margin-bottom: 10rpx;
+}
+
+.today-art {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(145deg, #F5EBE0, #EDE0D0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.today-art-emoji {
+  font-size: 44rpx;
+}
+
+.today-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+}
+
+.today-name {
+  font-size: 30rpx;
+  color: #4A3728;
+  letter-spacing: 1rpx;
+}
+
+.today-album {
+  font-size: 24rpx;
+  color: #8B7355;
+}
+
+.today-reason {
+  margin-top: 8rpx;
+  padding: 12rpx 16rpx;
+  background: rgba(139, 94, 60, 0.06);
+  border-radius: 10rpx;
+  border-left: 3rpx solid #8B5E3C;
+}
+
+.today-reason text {
+  font-size: 24rpx;
+  color: #5D4E37;
+  line-height: 1.5;
+}
+
+/* ---- 高分热门列表 ---- */
+.song-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx 28rpx;
+}
+
+.song-pos {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #C4A35A;
+  width: 56rpx;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  flex-shrink: 0;
+}
+
+.song-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.song-name {
+  font-size: 28rpx;
+  color: #4A3728;
+}
+
+.song-meta {
+  font-size: 22rpx;
+  color: #8B7355;
+}
+
+.song-score {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  flex-shrink: 0;
+}
+
+.score-star {
+  font-size: 22rpx;
+  color: #C4A35A;
+}
+
+.score-num {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #C4A35A;
+}
+
+/* ---- 空状态 ---- */
+.empty-block {
+  padding: 60rpx 20rpx;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #8B7355;
+}
+
+/* ---- 底部弹窗 ---- */
+.picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  animation: overlayIn 0.25s ease;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.picker-sheet {
+  width: 100%;
+  background-color: #FFFBF5;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 28rpx 32rpx 50rpx;
+  padding-bottom: calc(50rpx + env(safe-area-inset-bottom));
+  animation: sheetUp 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.picker-handle {
+  width: 56rpx;
+  height: 6rpx;
+  background-color: #DDD0C0;
+  border-radius: 3rpx;
+  margin: 0 auto 28rpx;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  color: #4A3728;
+  text-align: center;
+  margin-bottom: 32rpx;
+  display: block;
+  letter-spacing: 2rpx;
+}
+
+/* ---- 维度选择 ---- */
+.dim-row {
+  margin-bottom: 24rpx;
+}
+
+.dim-label {
+  font-size: 24rpx;
+  color: #8B7355;
+  margin-bottom: 12rpx;
+  display: block;
+  letter-spacing: 1rpx;
+}
+
+.dim-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.dim-opt {
+  padding: 14rpx 28rpx;
+  background-color: #F8F0E8;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #5D4E37;
+  border: 1rpx solid transparent;
+  transition: all 0.15s ease;
+}
+
+.dim-opt:active {
+  transform: scale(0.96);
+  background-color: #F0E5D8;
+}
+
+.dim-opt.on {
+  background-color: #8B5E3C;
+  color: #FFFFFF;
+  border-color: #8B5E3C;
+}
+
+/* ---- 推荐按钮 ---- */
+.rec-btn {
+  width: 100%;
+  margin-top: 24rpx;
+  padding: 26rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  letter-spacing: 4rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8B5E3C, #A0714F);
+  border: none;
+  border-radius: 45rpx;
+  box-shadow: 0 8rpx 24rpx rgba(139, 94, 60, 0.25);
+}
+
+.rec-btn::after {
+  border: none;
+}
+
+.rec-btn:active {
+  opacity: 0.92;
+  transform: scale(0.98);
+}
+
+.rec-btn[disabled] {
+  background: #DDD0C0;
+  color: #8B7355;
+  box-shadow: none;
+}
+
+/* ---- 动画 ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.45s ease forwards;
+}
+
+.fade-in-delay-1 { animation-delay: 0.08s; opacity: 0; }
+.fade-in-delay-2 { animation-delay: 0.16s; opacity: 0; }
+.fade-in-delay-3 { animation-delay: 0.24s; opacity: 0; }
+.fade-in-delay-4 { animation-delay: 0.32s; opacity: 0; }

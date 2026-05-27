@@ -1,0 +1,91 @@
+<!-- 关于页 -->
+<view class="container">
+  <view class="about-header fade-in">
+    <view class="about-logo">
+      <text class="about-logo-text">LDR</text>
+    </view>
+    <text class="about-app-name serif-title">Lana Del Rey</text>
+    <text class="text-secondary">歌曲打分与推荐</text>
+    <text class="about-version text-secondary">v1.0.0</text>
+  </view>
+
+  <!-- 介绍卡片 -->
+  <view class="card about-card fade-in fade-in-delay-1">
+    <text class="about-card-title serif-title">✦ 关于这个小程序</text>
+    <text class="about-text">
+      Lana Del Rey 的作品是当代流行音乐中最具辨识度的声音之一。
+      她的音乐融合了复古好莱坞的华丽、悲核的忧郁和美国梦的叙事，
+      每一首歌都像一部微型的黑色电影。{"\n\n"}
+      这个小程序帮助你记录和分享对 Lana 音乐的感受，
+      并通过智能推荐发现最适合当下心境的歌曲。
+    </text>
+  </view>
+
+  <!-- 功能说明卡片 -->
+  <view class="card about-card fade-in fade-in-delay-2">
+    <text class="about-card-title serif-title">✦ 功能介绍</text>
+    <view class="feature-list">
+      <view class="feature-item">
+        <text class="feature-icon">★</text>
+        <view>
+          <text class="feature-name">歌曲打分</text>
+          <text class="text-secondary">为每首歌打出 1-10 分的评价</text>
+        </view>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">♫</text>
+        <view>
+          <text class="feature-name">智能推荐</text>
+          <text class="text-secondary">根据心情/天气/季节/时间推荐歌曲</text>
+        </view>
+      </view>
+      <view class="feature-item">
+        <text class="feature-icon">♥</text>
+        <view>
+          <text class="feature-name">评论记录</text>
+          <text class="text-secondary">记录对每首歌的感想与回忆</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 登录 / 个人资料 -->
+  <view class="card about-card fade-in fade-in-delay-3">
+    <text class="about-card-title serif-title">✦ 我的账号</text>
+    <view class="profile-row" bindtap="onGoLogin">
+      <image wx:if="{{userAvatar}}" class="profile-avatar" src="{{userAvatar}}" mode="aspectFill" />
+      <view wx:else class="profile-avatar-dummy">{{userNickname ? userNickname[0] : '?'}}</view>
+      <view class="flex-1">
+        <text class="profile-name">{{userNickname || '点击登录'}}</text>
+        <text class="text-secondary" style="font-size:22rpx">{{isLoggedIn ? '已登录' : '未登录，点击登录以同步数据'}}</text>
+      </view>
+      <text class="rec-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 修改昵称 -->
+  <view class="card about-card fade-in fade-in-delay-3">
+    <text class="about-card-title serif-title">✦ 我的昵称</text>
+    <view class="nickname-row flex-between">
+      <input
+        class="nickname-input"
+        value="{{nickname}}"
+        placeholder="输入你的昵称"
+        placeholder-style="color:#8B7355"
+        bindinput="onNicknameInput"
+        maxlength="12"
+      />
+      <button class="btn-outline" style="padding:10rpx 30rpx;font-size:24rpx" bindtap="onSaveNickname">保存</button>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="about-footer fade-in fade-in-delay-4">
+    <text class="quote serif-title">"Live fast. Die young. Be wild. Have fun."</text>
+    <text class="text-secondary" style="margin-top:16rpx">— Lana Del Rey</text>
+    <text class="text-secondary" style="margin-top:40rpx;font-size:22rpx">
+      本小程序仅供学习交流使用{"\n"}
+      歌曲数据版权归原作者所有
+    </text>
+  </view>
+</view>

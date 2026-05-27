@@ -1,0 +1,156 @@
+/**
+ * 关于页样式
+ */
+
+.about-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50rpx 0 30rpx;
+  gap: 10rpx;
+}
+
+.about-logo {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F5EBE0, #F8F0E8);
+  border: 3rpx solid rgba(196, 163, 90, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.about-logo-text {
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #C4A35A;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 6rpx;
+}
+
+.about-app-name {
+  font-size: 40rpx;
+  color: #4A3728;
+}
+
+.about-version {
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+
+/* ---- 卡片 ---- */
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.about-card-title {
+  font-size: 28rpx;
+  color: #C4A35A;
+}
+
+.about-text {
+  font-size: 26rpx;
+  color: #5D4E37;
+  line-height: 1.7;
+}
+
+/* ---- 功能列表 ---- */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.feature-icon {
+  font-size: 30rpx;
+  color: #C4A35A;
+  width: 40rpx;
+  text-align: center;
+}
+
+.feature-name {
+  font-size: 26rpx;
+  color: #4A3728;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+/* ---- 登录资料行 ---- */
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.profile-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(196, 163, 90, 0.3);
+  flex-shrink: 0;
+}
+
+.profile-avatar-dummy {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8B5E3C, #C4A35A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-size: 28rpx;
+  color: #4A3728;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.rec-arrow {
+  font-size: 40rpx;
+  color: #C4A35A;
+  font-weight: 300;
+}
+
+/* ---- 昵称修改 ---- */
+.nickname-row {
+  gap: 16rpx;
+}
+
+.nickname-input {
+  flex: 1;
+  background-color: #F5EBE0;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  color: #4A3728;
+  border: 1rpx solid rgba(196, 163, 90, 0.2);
+}
+
+/* ---- 底部 ---- */
+.about-footer {
+  padding: 50rpx 0;
+  text-align: center;
+}
+
+.quote {
+  font-size: 28rpx;
+  color: #C4A35A;
+  line-height: 1.5;
+  font-style: italic;
+}

@@ -1,0 +1,111 @@
+/**
+ * 专辑详情页样式
+ */
+
+.album-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0 30rpx;
+  text-align: center;
+}
+
+.album-cover-large {
+  width: 320rpx;
+  height: 320rpx;
+  background: linear-gradient(145deg, #F8F0E8, #F5EBE0);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.1);
+}
+
+.cover-letter {
+  font-size: 160rpx;
+  color: #C4A35A;
+  opacity: 0.4;
+  position: relative;
+  z-index: 1;
+}
+
+.cover-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(196, 163, 90, 0.08) 0%, transparent 50%);
+}
+
+.album-name {
+  font-size: 40rpx;
+  color: #4A3728;
+  margin-bottom: 8rpx;
+}
+
+.album-description {
+  font-size: 24rpx;
+  color: #8B7355;
+  line-height: 1.6;
+  margin-top: 16rpx;
+  max-width: 600rpx;
+}
+
+/* ---- 歌曲列表 ---- */
+.song-list-section {
+  margin-top: 20rpx;
+}
+
+.section-label {
+  font-size: 28rpx;
+  color: #C4A35A;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.song-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.song-number {
+  font-size: 26rpx;
+  color: #8B7355;
+  width: 50rpx;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.song-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.song-name {
+  font-size: 28rpx;
+  color: #4A3728;
+}
+
+.arrow-icon {
+  font-size: 40rpx;
+  color: #8B7355;
+}
+
+/* ---- 迷你评分显示 ---- */
+.mini-rating {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: #C4A35A;
+}
+
+.mini-star {
+  font-size: 22rpx;
+}

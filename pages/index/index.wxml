@@ -1,0 +1,91 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- 顶部 -->
+  <view class="hero fade-in">
+    <text class="hero-title serif-title">Lana Del Rey</text>
+    <text class="hero-sub">为你找到此刻最合适的旋律</text>
+  </view>
+
+  <!-- 智能推荐入口 -->
+  <view class="rec-entry fade-in fade-in-delay-1" bindtap="onRecommendTap">
+    <view class="rec-entry-inner">
+      <view class="rec-icon-wrap">
+        <text class="rec-icon">♪</text>
+      </view>
+      <view class="rec-body">
+        <text class="rec-label">智能推荐</text>
+        <text class="rec-desc">心情 · 天气 · 季节 · 时间</text>
+      </view>
+      <text class="rec-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 今日推荐 -->
+  <block wx:if="{{todayRecommend}}">
+    <view class="section-label-row fade-in fade-in-delay-2">
+      <text class="label-text serif-title">✦ 今日推荐</text>
+      <text class="label-tag">{{todayRecommend.source === 'deepseek' ? 'AI' : '智能'}}</text>
+    </view>
+    <view class="today-card card fade-in fade-in-delay-2" bindtap="onTodaySongTap">
+      <view class="today-art">
+        <text class="today-art-emoji">💿</text>
+      </view>
+      <view class="today-body">
+        <text class="today-name serif-title">{{todayRecommend.songTitle}}</text>
+        <text class="today-album">{{todayRecommend.albumName}}</text>
+        <view class="today-reason">
+          <text>{{todayRecommend.reason}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 高分热门 -->
+  <view class="section-label-row fade-in fade-in-delay-3">
+    <text class="label-text serif-title">✦ 高分热门</text>
+    <text class="label-link" bindtap="onMoreTap">全部 ›</text>
+  </view>
+
+  <view wx:if="{{topSongs.length === 0}}" class="empty-block fade-in fade-in-delay-3">
+    <text class="empty-text">还没有评分数据，去给喜欢的歌打分吧</text>
+  </view>
+
+  <view wx:for="{{topSongs}}" wx:key="id" class="song-row card fade-in" style="animation-delay: {{0.3 + index * 0.06}}s" bindtap="onSongTap" data-id="{{item.id}}">
+    <text class="song-pos">{{index < 9 ? '0' : ''}}{{index + 1}}</text>
+    <view class="song-main">
+      <text class="song-name serif-title">{{item.title}}</text>
+      <text class="song-meta">{{item.albumName}} · {{item.releaseYear}}</text>
+    </view>
+    <view class="song-score">
+      <text class="score-star">★</text>
+      <text class="score-num">{{item.avgRating}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 推荐条件选择弹窗 -->
+<view wx:if="{{showPicker}}" class="picker-overlay" bindtap="onPickerClose">
+  <view class="picker-sheet" catchtap="stopPropagation">
+    <view class="picker-handle"></view>
+    <text class="picker-title serif-title">选择你的状态</text>
+
+    <view wx:for="{{dimensions}}" wx:key="key" class="dim-row">
+      <text class="dim-label">{{item.label}}</text>
+      <view class="dim-opts">
+        <view
+          wx:for="{{item.options}}"
+          wx:for-item="opt"
+          wx:key="*this"
+          class="dim-opt {{selectedDimensions[item.key] === opt ? 'on' : ''}}"
+          data-key="{{item.key}}"
+          data-value="{{opt}}"
+          bindtap="onDimensionSelect"
+        >{{opt}}</view>
+      </view>
+    </view>
+
+    <button class="rec-btn" bindtap="onStartRecommend" loading="{{recommending}}" disabled="{{recommending}}">
+      {{recommending ? '正在为你推荐...' : '开始推荐'}}
+    </button>
+  </view>
+</view>

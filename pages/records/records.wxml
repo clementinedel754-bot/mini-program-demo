@@ -1,0 +1,44 @@
+<!-- 我的记录页 -->
+<view class="container">
+  <view class="page-header fade-in">
+    <text class="page-title serif-title">我的记录</text>
+    <text class="text-secondary">{{records.length}} 条评分记录</text>
+  </view>
+
+  <!-- 筛选栏：按专辑 -->
+  <scroll-view scroll-x class="filter-bar fade-in fade-in-delay-1">
+    <view class="filter-option {{filterAlbumId === -1 ? 'active' : ''}}" data-id="-1" bindtap="onFilter">
+      全部
+    </view>
+    <view
+      wx:for="{{albums}}"
+      wx:key="id"
+      class="filter-option {{filterAlbumId === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onFilter"
+    >
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <!-- 评分记录列表 -->
+  <view wx:if="{{records.length === 0}}" class="empty-section fade-in fade-in-delay-2">
+    <text class="empty-icon">📝</text>
+    <text class="text-secondary">还没有评分记录</text>
+    <text class="text-secondary" style="font-size:22rpx;margin-top:8rpx">去给喜欢的歌曲打分吧</text>
+  </view>
+
+  <view wx:for="{{filteredRecords}}" wx:key="id" class="record-card card fade-in" style="animation-delay: {{index * 0.06}}s" bindtap="onRecordTap" data-id="{{item.id}}">
+    <view class="record-rating-badge">
+      <text class="record-score">{{item.rating}}</text>
+    </view>
+    <view class="record-info flex-1">
+      <text class="record-song-title serif-title">{{item.songTitle}}</text>
+      <text class="text-secondary">{{item.albumName}} · {{item.releaseYear}}</text>
+      <view wx:if="{{item.comment}}" class="record-comment-preview">
+        <text>{{item.comment}}</text>
+      </view>
+    </view>
+    <text class="arrow-icon">›</text>
+  </view>
+</view>

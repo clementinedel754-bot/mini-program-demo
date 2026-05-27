@@ -1,0 +1,208 @@
+/**
+ * 登录页样式
+ */
+
+.login-container {
+  min-height: 100vh;
+  background-color: #FEFAF6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 50rpx 40rpx;
+  box-sizing: border-box;
+}
+
+/* ---- Logo 区 ---- */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50rpx;
+}
+
+.login-logo {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F5EBE0, #F8F0E8);
+  border: 3rpx solid rgba(196, 163, 90, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.login-logo-text {
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #C4A35A;
+  letter-spacing: 6rpx;
+}
+
+.login-welcome {
+  font-size: 44rpx;
+  color: #4A3728;
+  margin-bottom: 10rpx;
+}
+
+.login-desc {
+  font-size: 26rpx;
+  color: #8B7355;
+}
+
+/* ---- 头像选择 ---- */
+.avatar-section {
+  margin-bottom: 30rpx;
+}
+
+.avatar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  background: transparent;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-preview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3rpx solid rgba(196, 163, 90, 0.3);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background-color: #F5EBE0;
+  border: 3rpx dashed rgba(196, 163, 90, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-placeholder-icon {
+  font-size: 60rpx;
+  color: #C4A35A;
+  opacity: 0.6;
+  font-weight: 300;
+}
+
+.avatar-hint {
+  font-size: 24rpx;
+  color: #8B7355;
+}
+
+/* ---- 昵称输入 ---- */
+.nickname-section {
+  width: 100%;
+  max-width: 500rpx;
+  margin-bottom: 50rpx;
+}
+
+.nickname-input-wrap {
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  border: 1rpx solid rgba(196, 163, 90, 0.2);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.nickname-label {
+  font-size: 22rpx;
+  color: #8B7355;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.nickname-input {
+  width: 100%;
+  font-size: 30rpx;
+  color: #4A3728;
+  height: 50rpx;
+  line-height: 50rpx;
+}
+
+/* ---- 登录按钮 ---- */
+.login-btn-area {
+  width: 100%;
+  max-width: 500rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.login-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  background-color: #E0D5C5;
+  color: #8B7355;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 45rpx;
+  border: none;
+  letter-spacing: 4rpx;
+  transition: all 0.2s ease;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.login-btn.active {
+  background: linear-gradient(135deg, #8B5E3C, #A0714F);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(139, 94, 60, 0.3);
+}
+
+.login-btn.active:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.skip-link {
+  font-size: 26rpx;
+  color: #8B7355;
+  opacity: 0.7;
+}
+
+/* ---- 协议 ---- */
+.legal-text {
+  position: fixed;
+  bottom: 60rpx;
+  font-size: 22rpx;
+  color: #8B7355;
+  opacity: 0.5;
+  text-align: center;
+}
+
+/* ---- 动画 ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.fade-in-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-in-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-in-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.fade-in-delay-4 { animation-delay: 0.4s; opacity: 0; }

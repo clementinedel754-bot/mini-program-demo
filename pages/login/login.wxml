@@ -1,0 +1,63 @@
+<!-- 登录页面 -->
+<view class="login-container">
+  <!-- Logo 区 -->
+  <view class="login-header fade-in">
+    <view class="login-logo">
+      <text class="login-logo-text serif-title">LDR</text>
+    </view>
+    <text class="login-welcome serif-title">欢迎</text>
+    <text class="login-desc">登录后同步你的评分与评论</text>
+  </view>
+
+  <!-- 头像选择区（新版 API） -->
+  <view class="avatar-section fade-in fade-in-delay-1">
+    <button
+      class="avatar-btn"
+      open-type="chooseAvatar"
+      bindchooseavatar="onChooseAvatar"
+    >
+      <view wx:if="{{avatarUrl}}" class="avatar-preview">
+        <image class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+      </view>
+      <view wx:else class="avatar-placeholder">
+        <text class="avatar-placeholder-icon">+</text>
+      </view>
+      <text class="avatar-hint">{{avatarUrl ? '点击更换头像' : '点击选择头像'}}</text>
+    </button>
+  </view>
+
+  <!-- 昵称输入区（新版 API） -->
+  <view class="nickname-section fade-in fade-in-delay-2">
+    <view class="nickname-input-wrap">
+      <text class="nickname-label">昵称</text>
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="请输入或选择你的昵称"
+        placeholder-style="color:#C4A35A;opacity:0.5"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
+        maxlength="20"
+      />
+    </view>
+  </view>
+
+  <!-- 登录按钮 -->
+  <view class="login-btn-area fade-in fade-in-delay-3">
+    <button
+      class="login-btn {{canLogin ? 'active' : ''}}"
+      bindtap="onLogin"
+      loading="{{logging}}"
+      disabled="{{!canLogin || logging}}"
+    >
+      {{logging ? '登录中...' : '登录'}}
+    </button>
+    <text class="skip-link" bindtap="onSkip">暂不登录，先看看 ›</text>
+  </view>
+
+  <!-- 协议提示 -->
+  <text class="legal-text fade-in fade-in-delay-4">
+    登录即表示同意《用户协议》和《隐私政策》
+  </text>
+</view>
